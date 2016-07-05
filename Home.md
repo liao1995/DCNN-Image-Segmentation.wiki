@@ -30,6 +30,11 @@
 
 ***
 
+### prototxt文件
+[prototxt](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/train_val.prototxt)  
+
+***
+
 ### 训练细节
 首先涉及到输入图像处理方面。Caffe提供图像数据层支持将原图作为网络的输入，也支持LEVELDB、LMDB或HDF5等存储方式。本文使用转换为LMDB储存方式进入网络进行处理，LMDB因其所有读取操作都是使用mmap将要访问的文件地址加载到地址空间直接访问，从而简化索引空间实现，减少数据复制次数，具有很高的效率。对于训练集中标签也进行以上同样的处理。
 当准备好所需的数据之后，可以使用Caffe的Data Layer作为数据输入层。Data Layer的上层是一个数据Blob与一个标签Blob，数据Blob即为转换后的输入图像，但是由于Caffe主要是以用于图像分类的目的而设计，所以其可接受的标签为一个表示类别的数字，而图像分割任务的标签是与原图大小一致的分割后图像。这可以通过改写Caffe输入层来实现把二维图像作为标签。本文网络所采用的方法为定义两个Caffe数据层，一个提供输入数据，另一个提供与数据相对应的标签，只要保证对应关系，便解决了输入的问题。
@@ -67,3 +72,8 @@
 
 ### 与传统方法比较
 ![比较](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/%E5%9B%BE4-7_%E5%88%86%E5%89%B2%E7%BB%93%E6%9E%9C%E6%AF%94%E8%BE%83.png)  
+
+***
+
+### Demo
+[Demo](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/Demo.mp4)  
