@@ -1,4 +1,9 @@
 # 基于深度学习的图像分割方法研究与实现
+### 卷积神经网络图像分割
+![卷积神经网络](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/method.jpg)  
+
+***
+
 ### 图像分割
 ![图像分割](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/fig1-1.png)  
 图像分割（Image Segmentation）是指为了从图像中提取有意义的内容或便于分析从而将数字图像划分为多个部分的过程。图像分割的结果是若干个互不交叠的区域，并且单个区域在灰度、颜色、质地等上有相似的特征，不同区域在这些特征上差别较大。
@@ -30,7 +35,7 @@
 
 ***
 
-### prototxt文件
+### Prototxt文件
 [prototxt](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/train_val.prototxt)  
 
 ***
@@ -41,6 +46,11 @@
 数据Blob在网络中流动，首先进入卷积层。卷积层参数使用前文提到的考虑线性修正单元的初始化，在Caffe中体现为类型为“msra”的权值填充方式；之后进入批量标准化层、参数化线性修正单元层、池化层，在Caffe中分别为简单的类型为BatchNorm、PReLU及Pooling的层；经过7层这样的结构，数据流入全连接层，Dropout及反卷积层，反卷积层参数初始化方式使用双线性内插，在Caffe中体现为类型为“bilinear”的权值填充方式，经过8层反卷积层之后，数据流入输出层。
 ![数据集](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/%E5%9B%BE3-7_%E6%95%B0%E6%8D%AE%E9%9B%86%E5%A4%84%E7%90%86.png)  
 输出层经Softmax输出分数图，该分数图尺寸与分割标签即Groudtruth有关，标签在PASCAL VOC图像分割数据集中体现为每个像素灰度值为该像素所属类别的标号，由于该数据集主要有包括飞机、狗、人等20类目标，所以它的标签灰度值范围从0到20。本文网络为了简化任务，不对目标进行类别区分，也就是说将所有类别的物体都看作是目标，标记为1，这样网络的输出也简化为只有两个分数图，即识别为目标和概率和识别为背景的概率，如上图所示。
+
+***
+
+### 训练日志
+![日志](https://github.com/liao1995/DCNN-Image-Segmentation/blob/master/log.png)  
 
 ***
 
